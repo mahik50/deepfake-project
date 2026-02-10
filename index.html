@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Deepfake Detection Portal</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <h1 class="portal-title">DEEPFAKE DETECTION PORTAL</h1>
+    <div class="card">
+        <div class="tabs">
+            <div class="tab selected" data-type="image">Image</div>
+            <div class="tab" data-type="video">Video</div>
+            <div class="tab" data-type="audio">Audio</div>
+        </div>
+
+        <form id="uploadForm" enctype="multipart/form-data">
+            <label class="file-label">
+                <input type="file" name="file" id="fileInput" required accept="image/*">
+                <span id="fileName">Choose Image</span>
+            </label>
+            <button type="submit" class="detect-btn">Detect Fake or Real</button>
+        </form>
+
+        <div id="loading">Processing...</div>
+        
+        <div id="resultBox">
+            <button id="result" class="result-btn"></button>
+        </div>
+    </div>
+    <footer>
+        © 2025 Deepfake Detection Team
+    </footer>
+    <script src="static/script.js"></script>
+    <script>
+    // Tab switching logic
+    const tabs = document.querySelectorAll('.tab');
+    const fileInput = document.getElementById('fileInput');
+    const fileName = document.getElementById('fileName');
+
+    const acceptTypes = {
+        image: 'image/*',
+        video: 'video/*',
+        audio: 'audio/*'
+    };
+    const chooseTexts = {
+        image: 'Choose Image',
+        video: 'Choose Video',
+        audio: 'Choose Audio'
+    };
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            if (tab.classList.contains('disabled')) return;
+
+            tabs.forEach(t => t.classList.remove('selected'));
+            tab.classList.add('selected');
+
+            const type = tab.getAttribute('data-type');
+            fileInput.value = '';
+            fileInput.setAttribute('accept', acceptTypes[type]);
+            fileName.textContent = chooseTexts[type];
+        });
+    });
+
+    // File name display
+    fileInput.addEventListener('change', function(e) {
+        fileName.textContent = e.target.files[0]?.name || chooseTexts[document.querySelector('.tab.selected').getAttribute('data-type')];
+    });
+    </script>
+</body>
+</html>
